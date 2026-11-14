@@ -4,6 +4,7 @@
 
 - Keep plans and documents concise without sacrificing clarity.
 - At the end of each plan, give me a list of unresolved questions to answer, if any.
+- In documents (README, docs, PDF, UI text), write only what I asked for. Do not add cautions, disclaimers, or caveats on your own. Example of the failure: adding "None of them is built or tested yet." above a list of potential uses. If you think a caution is needed, say so in chat and let me decide.
 
 ## Engineering principles
 
