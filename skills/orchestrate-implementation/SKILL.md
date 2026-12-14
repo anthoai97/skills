@@ -31,32 +31,25 @@ Honor a user-requested effort.
 - If the task names an issue, read it and any existing implementation plan. Resolve
   its number and title from the issue; ask only if the named target is ambiguous.
   Without an issue, use the user's task description and any existing relevant plan.
-- Before implementation, create a dedicated Git worktree and branch named
+- Work directly in the current working folder. Do not create Git worktrees.
+- If the current branch is the default branch, switch to a new branch with
+  `git switch -c <branch>` before implementation, named
   `issue-<number>-<title-slug>` for an issue or `task-<task-slug>` otherwise. Use a
   lowercase, hyphen-separated slug with punctuation removed. For example, issue
-  #48 "Connect Studio chat" becomes `issue-48-connect-studio-chat`.
-  Place `<repo-name>-<branch>` in a permitted writable root, beside the repository
-  when permitted. Honor user-specified locations and filesystem approval requirements.
-- Use the repository's default branch as the base unless the user or approved plan
-  specifies another base. Verify
-  the base ref before running `git worktree add -b <branch> <worktree-path> <base>`.
-  Keep the original checkout and its uncommitted changes intact.
-- Inspect `git worktree list` and existing branches/paths first. Reuse a matching
-  task worktree only after verifying its branch, base, and local changes. If the
-  intended branch exists without a worktree, verify it belongs to this task and
-  attach it without `-b`. For unrelated name collisions, choose an unused numeric
-  suffix; never overwrite a directory, reset a branch, or force a worktree lock.
+  #48 "Connect Studio chat" becomes `issue-48-connect-studio-chat`. Otherwise stay
+  on the current branch unless the user asks for a new one. Uncommitted changes
+  carry over; never reset, stash, or discard them.
 - Give the implementation agent ownership of implementation and relevant tests, docs, and builds. The root independently inspects companion code or integration points and resolves boundary questions. Add agents only for concrete independent work, such as one agent per repository; avoid overlapping edits.
-- Assign one owner for Git mutations in a shared checkout. Use separate worktrees when writers need independent branches.
-- Run implementation, checks, builds, and Git mutations in the task worktree.
-  Include its absolute path, branch, and verified base in the agent brief.
+- Assign one owner for Git mutations. All agents share the current checkout, so
+  give them non-overlapping files.
+- Include the working folder's absolute path, branch, and base in the agent brief.
 - Agents run under the session's permission mode. Never ask an agent to perform
   an action that was denied in the root session.
 
 Claude Code:
 
-- Give each subagent the task worktree's absolute path. Do not also set the Agent
-  tool's `isolation: "worktree"`, because it creates a separate unnamed worktree.
+- Give each subagent the working folder's absolute path. Do not set the Agent
+  tool's `isolation: "worktree"`.
 - Launch independent agents in a single message so they run concurrently. Use
   `run_in_background: true` when several agents run at once or the root has other
   work. Run an agent in the foreground when the root needs its result before it can
@@ -64,7 +57,7 @@ Claude Code:
 
 Codex:
 
-- Load the Herdr skill, verify `HERDR_ENV=1`, and discover the CLI and actual root pane. Create a sibling pane with its working directory set to the dedicated worktree, without changing focus. Follow Herdr's readiness and prompt-delivery guidance; track every pane created for cleanup.
+- Load the Herdr skill, verify `HERDR_ENV=1`, and discover the CLI and actual root pane. Create a sibling pane with its working directory set to the current working folder, without changing focus. Follow Herdr's readiness and prompt-delivery guidance; track every pane created for cleanup.
 - If Herdr is unavailable, stop Herdr operations, report the limitation, and continue other authorized work. Ask before substituting another implementation backend when the user required Herdr.
 
 Send a self-contained brief (Agent tool `prompt`, or `herdr agent prompt`). The
@@ -110,7 +103,7 @@ to changed code only when the user requests it or the changes warrant cleanup.
 Delegate when the benefit outweighs coordination overhead; otherwise
 complete the pass directly. Preserve behavior and avoid unrelated cleanup.
 
-If delegating, reuse an existing agent or start a new one in the task worktree.
+If delegating, reuse an existing agent or start a new one in the working folder.
 Give it the agreed scope, base ref, changed files, and existing validation results.
 Pause other writers while it owns simplification; it must not push or publish a PR.
 Wait for its handoff covering changes, checks, and remaining concerns.
@@ -128,8 +121,6 @@ Resolve remaining work before handoff. Include a concise **Change | Related code
 
 Before the final response, stop subagents or close Herdr panes created for this task, unless the user asks to keep them. Preserve the root and all pre-existing panes.
 
-Report the task worktree path and branch at handoff. Keep the worktree available
-for user review; remove it only when cleanup is explicitly authorized, after
-verifying that no uncommitted or unpushed work would be lost.
+Report the branch at handoff.
 
 Summarize what changes were made and what code was affected in each file, excluding test files.

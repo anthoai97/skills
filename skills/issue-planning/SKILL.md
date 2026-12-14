@@ -1,7 +1,7 @@
 ---
 name: issue-planning
 argument-hint: <issue-number-or-url>
-description: Plan a user-selected issue, clarify consequential decisions, then update its requirements and write docs/plans using session authorization. Stops before implementation.
+description: Plan a user-selected issue, decide consequential choices and list them with reasons for one confirmation, then update its requirements and write docs/plans using session authorization. Stops before implementation.
 ---
 
 # Issue Planning
@@ -21,22 +21,19 @@ target repository. Ground both artifacts in verified facts and agreed decisions.
 - Inspect the relevant code, callers, contracts, and tests. Distinguish current
   behavior, requested behavior, verified facts, user decisions, and unknowns.
 - An empty or vague issue is a starting point for discovery, not permission to
-  invent requirements. Research facts before asking the user for decisions.
+  invent requirements. Research facts before making decisions.
 
-## 2. Clarify consequential decisions
+## 2. Make consequential decisions
 
-Ask focused questions about material unresolved decisions. Resolve routine
-implementation choices from repository and conversation context. Do not ask
-questions already answered in the issue or conversation; research facts first.
-
-Read and apply the companion [grilling skill](../grilling/SKILL.md) only when the
-user explicitly requests a stress test. Inform the user when applying it, and
-use step 3 for any needed proposal approval rather than adding a separate gate.
+Do not interview the user. Make each material unresolved decision yourself, using
+the issue, conversation, repository, and researched facts. Record each one with
+its reason: the evidence or tradeoff that led to it. Resolve routine
+implementation choices silently; record only decisions the user would want a say in.
 
 Relevant decisions may concern intended users and behavior, scope boundaries,
 acceptance criteria, consequential design tradeoffs, and rollout constraints.
-Explore only branches relevant to this issue; this is not a mandatory questionnaire.
-If the issue is already complete, skip clarification.
+Cover only branches relevant to this issue. Skip decisions already settled in the
+issue or conversation. If the issue is already complete, record no decisions.
 
 ## 3. Prepare a reviewable proposal
 
@@ -45,11 +42,19 @@ plan in temporary drafts. Preserve unrelated issue content and agreed decisions;
 revise stale requirements instead of accumulating contradictory addenda.
 
 Use the user's request and existing session authorization for issue and plan
-writes. Ask only about material unresolved decisions or missing authorization;
-do not require renewed confirmation for already-authorized work.
+writes.
 
-If approval is needed, present a concise summary and make both complete drafts
-available for review before asking. Explain the missing authorization and link
+If step 2 recorded decisions, list them for one confirmation before writing,
+one line each: **Decision** - reason. Example:
+
+- **Keep the old endpoint for one release** - two external clients still call
+  it (`api/clients.ts:40`).
+
+Make both complete drafts available with the list. If no decisions were recorded
+and authorization is in place, continue without asking.
+
+If authorization is missing, present a concise summary and make both complete
+drafts available for review before asking. Explain the missing authorization and link
 any instruction that requires approval. Wait only on dependent actions; continue
 other authorized work. A recommendation or silence is not approval. Corrections
 reopen only affected decisions.
