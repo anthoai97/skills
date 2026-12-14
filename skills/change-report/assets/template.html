@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{SHORT_TITLE}}</title>
+<style>
+  :root { color-scheme: light dark;
+    --bg: light-dark(#ffffff, #16191c); --panel: light-dark(#d5dbe0, #22272b);
+    --card: light-dark(#eef1f3, #1d2125); --ink: light-dark(#0b0c0d, #eef1f3);
+    --mute: light-dark(#4a5259, #a9b2b9); --line: light-dark(#c3cad0, #343b41);
+    --red: #e8251a; --ok: light-dark(#17693f, #6fd3a0); }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-padding-top: 60px; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: clip; }
+  h1, h2, h3 { line-height: 1.1; margin: 0; }
+  h1 { font-size: clamp(32px, 5vw, 50px); max-width: 22ch; }
+  h2 { font-size: clamp(24px, 3vw, 32px); margin-bottom: 10px; }
+  h3 { font-size: 18px; margin: 22px 0 6px; }
+  p { margin: 0 0 10px; max-width: 70ch; }
+  a { color: inherit; }
+  img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); background: #fff; }
+  code, pre { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  code { background: var(--card); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin: 0;
+    padding: 12px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+  header { background: var(--panel); padding: 40px 0 34px; }
+  header .meta { color: var(--mute); font-size: 14px; margin-top: 14px; max-width: 90ch; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin: 16px 0; }
+  header .pair { margin-top: 26px; }
+  figure { margin: 0; }
+  figcaption { font-size: 13px; font-weight: 600; color: var(--mute); margin-bottom: 6px; }
+  figcaption b { color: var(--ink); }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 18px; }
+  .fact { background: var(--bg); border-radius: 6px; padding: 14px; }
+  .fact strong { display: block; font-size: 30px; line-height: 1; margin-bottom: 4px; }
+  .fact span { font-size: 14px; color: var(--mute); }
+  .alert { background: var(--red); color: #fff; padding: 26px 0; }
+  .alert p { max-width: 80ch; }
+  nav { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .scroll { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0; }
+  .scroll a { flex: none; text-decoration: none; font-size: 14px; font-weight: 500; padding: 10px 12px; border-radius: 6px; }
+  .scroll a:hover, .scroll a:focus-visible { background: var(--panel); outline: none; }
+  section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  ul { margin: 6px 0 0; padding-left: 20px; max-width: 75ch; }
+  li { margin: 4px 0; }
+  .warn { color: var(--red); font-weight: 600; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 14px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 6px; }
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font-size: 14px; }
+  .box.gone { text-decoration: line-through; color: var(--mute); border-style: dashed; }
+  .box.new { border: 2px solid var(--ok); font-weight: 600; }
+  .arrow { color: var(--mute); }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--mute); font-weight: 600; font-size: 13px; }
+  .ok { color: var(--ok); font-weight: 600; }
+  .fail { color: var(--red); font-weight: 600; }
+  .same { color: var(--mute); font-weight: 600; }
+  details { margin: 6px 0; }
+  summary { cursor: pointer; color: var(--mute); font-size: 14px; margin-bottom: 6px; }
+  footer { padding: 30px 0 50px; color: var(--mute); font-size: 14px; }
+  @media (max-width: 700px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 899px) { nav { position: static; } }
+</style>
+</head>
+<body>
+
+<!--
+  Fill every placeholder. Delete blocks and comments that do not fit the change.
+  HTML-escape all embedded text: & → &amp;  < → &lt;  > → &gt;
+  No external files: no http(s) src or href, images as data: URIs.
+  A pair holds two figures. A figure holds one of: img, pre, or div.flow.
+-->
+
+<header>
+  <div class="wrap">
+    <!-- The headline is the benefit, written as a plain statement. -->
+    <h1>{{BENEFIT_AS_A_HEADLINE}}</h1>
+    <p class="meta">Before: {{BASE_SHA_AND_WHERE_IT_RAN}}. After: {{HEAD_SHA_AND_WHERE_IT_RAN}}. {{WHAT_WAS_HELD_THE_SAME}}, {{DATE}}.</p>
+
+    <!-- The single pair that shows the change best. -->
+    <div class="pair">
+      <figure><figcaption><b>Before</b> · {{WHAT_THIS_SHOWS}}</figcaption>
+        <img alt="Before: {{WHAT_THE_IMAGE_SHOWS}}" src="data:image/png;base64,{{BASE64}}"></figure>
+      <figure><figcaption><b>After</b> · {{WHAT_THIS_SHOWS}}</figcaption>
+        <img alt="After: {{WHAT_THE_IMAGE_SHOWS}}" src="data:image/png;base64,{{BASE64}}"></figure>
+    </div>
+
+    <!-- Two to four numbers, each counted or measured by a check below. -->
+    <div class="facts">
+      <div class="fact"><strong>{{BEFORE}} → {{AFTER}}</strong><span>{{WHAT_THE_NUMBER_COUNTS}}</span></div>
+      <div class="fact"><strong>{{NUMBER}}</strong><span>{{WHAT_THE_NUMBER_COUNTS}}</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- Only when the reader must decide something. Otherwise delete. -->
+<div class="alert">
+  <div class="wrap">
+    <h2>Decide before merging: {{THE_DECISION}}</h2>
+    <p>{{WHAT_HAPPENS_AND_WHO_IT_AFFECTS}}</p>
+    <p>{{THE_CHOICES}}</p>
+  </div>
+</div>
+
+<nav><div class="wrap scroll">
+  <a href="#{{SECTION_ID}}">{{SECTION_NAME}}</a>
+  <a href="#validation">Validation</a>
+  <a href="#unchecked">Not checked</a>
+</div></nav>
+
+<main class="wrap">
+
+  <!-- One section per screen, behavior, or part the reader would recognize. -->
+  <section id="{{SECTION_ID}}">
+    <h2>{{SECTION_NAME}}</h2>
+    <p>{{ONE_LINE_OF_CONTEXT_IF_NEEDED}}</p>
+
+    <!-- Screenshots -->
+    <div class="pair">
+      <figure><figcaption><b>Before</b></figcaption>
+        <img alt="Before: {{WHAT_THE_IMAGE_SHOWS}}" src="data:image/png;base64,{{BASE64}}"></figure>
+      <figure><figcaption><b>After</b></figcaption>
+        <img alt="After: {{WHAT_THE_IMAGE_SHOWS}}" src="data:image/png;base64,{{BASE64}}"></figure>
+    </div>
+
+    <!-- Real output or real file lines -->
+    <div class="pair">
+      <figure><figcaption><b>Before</b> · {{PATH}}:{{LINES}} @ {{BASE_SHA}}</figcaption>
+        <pre>{{ESCAPED_BEFORE_TEXT}}</pre></figure>
+      <figure><figcaption><b>After</b> · {{PATH}}:{{LINES}} @ {{HEAD_SHA}}</figcaption>
+        <pre>{{ESCAPED_AFTER_TEXT}}</pre></figure>
+    </div>
+
+    <!-- Flow diagram, same level of detail on both sides. .gone = removed, .new = added -->
+    <div class="pair">
+      <figure><figcaption><b>Before</b></figcaption>
+        <div class="flow"><span class="box">{{STEP}}</span><span class="arrow">→</span>
+          <span class="box gone">{{REMOVED_STEP}}</span><span class="arrow">→</span><span class="box">{{STEP}}</span></div></figure>
+      <figure><figcaption><b>After</b></figcaption>
+        <div class="flow"><span class="box">{{STEP}}</span><span class="arrow">→</span>
+          <span class="box new">{{NEW_STEP}}</span><span class="arrow">→</span><span class="box">{{STEP}}</span></div></figure>
+    </div>
+
+    <!-- Short bullets: what the reader can see changed. class="warn" for a problem or a decision. -->
+    <ul>
+      <li>{{WHAT_CHANGED_AND_WHY_IT_IS_BETTER}} <a href="#check-1">Check 1</a></li>
+      <li class="warn">{{PROBLEM_OR_SIDE_EFFECT}}</li>
+    </ul>
+  </section>
+
+  <section id="validation">
+    <h2>Validation</h2>
+    <p>Each check ran on both versions. Rerun any command to confirm.</p>
+    <table>
+      <tr><th>#</th><th>Check</th><th>Before</th><th>After</th><th>What it shows</th></tr>
+      <!-- Result class: ok, fail, or same. Timings: mean ± spread over N runs. -->
+      <tr id="check-1"><td>1</td><td><code>{{COMMAND}}</code></td>
+        <td><span class="fail">{{RESULT}}</span></td><td><span class="ok">{{RESULT}}</span></td>
+        <td>{{SHOWS_AND_DOES_NOT_SHOW}}</td></tr>
+    </table>
+    <details><summary>Check 1 recorded output, before</summary><pre>{{ESCAPED_OUTPUT}}</pre></details>
+    <details><summary>Check 1 recorded output, after</summary><pre>{{ESCAPED_OUTPUT}}</pre></details>
+    <details><summary>How to rerun: setup and helper scripts</summary><pre>{{ESCAPED_SETUP_AND_SCRIPTS}}</pre></details>
+    <details><summary>Files changed</summary><pre>{{ESCAPED_GIT_DIFF_STAT}}</pre></details>
+  </section>
+
+  <section id="unchecked">
+    <h2>Not checked yet</h2>
+    <ul>
+      <li>{{WHAT_FAILED_OR_WAS_NOT_CHECKED_AND_WHY}}</li>
+    </ul>
+  </section>
+
+</main>
+<footer><div class="wrap">{{ISSUE_OR_PR}} · {{HOW_THE_EVIDENCE_WAS_CAPTURED}}</div></footer>
+</body>
+</html>
