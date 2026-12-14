@@ -15,6 +15,7 @@ Skills for Claude Code and Codex. Each skill has one copy that works in both age
 
 | Skill | Purpose |
 | --- | --- |
+| [change-report](skills/change-report/SKILL.md) | Show a change as a visual before/after report with evidence. |
 | [code-simplification](skills/code-simplification/SKILL.md) | Simplify code without changing behavior. |
 | [enhance-prompt](skills/enhance-prompt/SKILL.md) | Reframe and sharpen a prompt, confirm it once, then do the work. |
 | [issue-investigation](skills/issue-investigation/SKILL.md) | Investigate a GitHub issue and report its root cause before implementation. |

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+  :root {
+    --bg: #ffffff; --panel: #f6f7f9; --text: #1c1f24; --muted: #5f6875;
+    --line: #d9dde3; --before: #b4541a; --after: #1f7a4d; --warn: #8a6100;
+    --before-bg: #fdf3ec; --after-bg: #ecf7f1; --warn-bg: #fdf6e3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15171a; --panel: #1e2126; --text: #e6e8eb; --muted: #9aa3af;
+      --line: #343a43; --before: #f0a06a; --after: #6fd3a0; --warn: #e6c05c;
+      --before-bg: #2a1f18; --after-bg: #16271f; --warn-bg: #2a2413;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1000px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 40px 0 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 24px 0 8px; }
+  p { margin: 8px 0; }
+  a { color: inherit; }
+  code, pre { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  code { background: var(--panel); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+    padding: 12px; margin: 8px 0; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+  .meta { color: var(--muted); font-size: 14px; }
+  .benefit { font-size: 19px; margin: 16px 0; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 12px 0; }
+  @media (max-width: 700px) { .pair { grid-template-columns: 1fr; } }
+  .side { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+  .side.before { background: var(--before-bg); border-top: 4px solid var(--before); }
+  .side.after { background: var(--after-bg); border-top: 4px solid var(--after); }
+  .tag { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .before .tag { color: var(--before); }
+  .after .tag { color: var(--after); }
+  .side img { max-width: 100%; border-radius: 4px; display: block; margin-top: 8px; }
+  .side pre { background: var(--bg); }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font-size: 14px; }
+  .box.gone { text-decoration: line-through; color: var(--muted); border-style: dashed; }
+  .box.new { border: 2px solid var(--after); font-weight: 600; }
+  .arrow { color: var(--muted); }
+  .ok { color: var(--after); font-weight: 600; }
+  .fail { color: var(--before); font-weight: 600; }
+  .same { color: var(--muted); font-weight: 600; }
+  details { margin: 6px 0; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  .unverified { background: var(--warn-bg); border: 1px solid var(--line);
+    border-left: 4px solid var(--warn); border-radius: 6px; padding: 4px 16px; }
+</style>
+</head>
+<body>
+<main>
+
+<!--
+  Fill every placeholder. Delete blocks and comments that do not fit the change.
+  HTML-escape all embedded text: & → &amp;  < → &lt;  > → &gt;
+  No external files: no http(s) src or href, images as data: URIs.
+-->
+
+<h1>{{TITLE}}</h1>
+<p class="meta">{{REPO_NAME}} · before <code>{{BASE_SHA}}</code> · after <code>{{HEAD_SHA}}</code> · {{DATE}}</p>
+
+<p class="benefit">{{BENEFIT_IN_ONE_LINE}}</p>
+<p>{{WHAT_CHANGED_IN_PLAIN_WORDS}}</p>
+
+<h2>Before and after</h2>
+
+<!-- One h3 + pair per change the reader should see. Cite evidence by anchor. -->
+<h3>{{CHANGE_NAME}}</h3>
+<p>{{WHY_IT_MATTERS}} <a href="#check-1">Evidence: check 1</a></p>
+
+<!-- Text evidence: real output or real file lines -->
+<div class="pair">
+  <div class="side before"><span class="tag">Before</span>
+    <pre>{{ESCAPED_BEFORE_OUTPUT}}</pre>
+    <p class="meta">{{PATH}}:{{LINE}} @ {{BASE_SHA}}</p>
+  </div>
+  <div class="side after"><span class="tag">After</span>
+    <pre>{{ESCAPED_AFTER_OUTPUT}}</pre>
+    <p class="meta">{{PATH}}:{{LINE}} @ {{HEAD_SHA}}</p>
+  </div>
+</div>
+
+<!-- Flow diagram: same zoom level on both sides. .gone = removed, .new = added -->
+<div class="pair">
+  <div class="side before"><span class="tag">Before</span>
+    <div class="flow">
+      <span class="box">{{STEP}}</span><span class="arrow">→</span>
+      <span class="box gone">{{REMOVED_STEP}}</span><span class="arrow">→</span>
+      <span class="box">{{STEP}}</span>
+    </div>
+  </div>
+  <div class="side after"><span class="tag">After</span>
+    <div class="flow">
+      <span class="box">{{STEP}}</span><span class="arrow">→</span>
+      <span class="box new">{{NEW_STEP}}</span><span class="arrow">→</span>
+      <span class="box">{{STEP}}</span>
+    </div>
+  </div>
+</div>
+
+<!-- Screenshots: base64 data URIs only -->
+<div class="pair">
+  <div class="side before"><span class="tag">Before</span>
+    <img alt="{{WHAT_THE_IMAGE_SHOWS}}" src="data:image/png;base64,{{BASE64}}">
+  </div>
+  <div class="side after"><span class="tag">After</span>
+    <img alt="{{WHAT_THE_IMAGE_SHOWS}}" src="data:image/png;base64,{{BASE64}}">
+  </div>
+</div>
+
+<!-- Timings need run count and spread. For exact counts, write the count alone and "-" for runs. -->
+<table>
+  <tr><th>Measure</th><th>Before</th><th>After</th><th>Change</th><th>Runs</th></tr>
+  <tr><td>{{MEASURE}}</td><td class="num">{{MEAN}} ± {{SPREAD}}</td><td class="num">{{MEAN}} ± {{SPREAD}}</td>
+      <td class="num">{{DELTA}}</td><td class="num">{{N}}</td></tr>
+</table>
+
+<h2>Validation</h2>
+<p>Each check ran on both versions. Rerun any command to confirm.</p>
+
+<table>
+  <tr><th>#</th><th>Check</th><th>Before</th><th>After</th><th>What it proves</th></tr>
+  <tr id="check-1"><td>1</td><td><code>{{COMMAND}}</code></td>
+    <!-- class: ok, fail, or same -->
+    <td><span class="fail">{{RESULT}}</span></td><td><span class="ok">{{RESULT}}</span></td>
+    <td>{{PROVES_AND_DOES_NOT_PROVE}}</td></tr>
+</table>
+
+<details><summary>Check 1 recorded output, before</summary><pre>{{ESCAPED_OUTPUT}}</pre></details>
+<details><summary>Check 1 recorded output, after</summary><pre>{{ESCAPED_OUTPUT}}</pre></details>
+
+<details><summary>How to rerun: setup and helper scripts</summary><pre>{{ESCAPED_SETUP_AND_SCRIPTS}}</pre></details>
+
+<h3>Files changed</h3>
+<pre>{{ESCAPED_GIT_DIFF_STAT}}</pre>
+
+<h2>Not verified</h2>
+<div class="unverified">
+  <ul>
+    <li>{{WHAT_FAILED_OR_WAS_NOT_CHECKED_AND_WHY}}</li>
+  </ul>
+</div>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Change Report"
+  short_description: "Show a change as a visual before/after report with evidence"
+  default_prompt: "Use $change-report to write a before/after report of this change with its evidence."
