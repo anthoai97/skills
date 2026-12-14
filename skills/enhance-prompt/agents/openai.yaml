@@ -1,0 +1,6 @@
+interface:
+  display_name: "Enhance Prompt"
+  short_description: "Reframe and sharpen a prompt, then do the work"
+  default_prompt: "Use $enhance-prompt to reframe and sharpen this task, confirm the prompt, then do the work."
+policy:
+  allow_implicit_invocation: false
