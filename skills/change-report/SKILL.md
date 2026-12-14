@@ -108,5 +108,10 @@ grep -nE '\{\{|(src|href)="https?:|<script' <report>   # must print nothing
 ```
 
 Open the report and look at it, or take screenshots and read them. A tall page
-needs several. Fix anything cut off, empty, or wrong. Then open it for the user
-and reply with its full path, the headline, any decision, and the Not checked list.
+needs several. Fix anything cut off, empty, or wrong. Then show it to the user:
+
+- When a Claude artifact publishing tool is available, publish the report as a
+  private artifact and reply with its link.
+- Otherwise, open the local file for the user and reply with its full path.
+
+In both cases, reply with the headline, any decision, and the Not checked list.
